@@ -1,5 +1,5 @@
 ---
-description: Orchestrates a full market dependency analysis for any company — mapping upstream supply chain, downstream demand chain, legal/regulatory catalysts, and surfacing publicly traded investment signals across global exchanges.
+description: Orchestrates a full market dependency analysis for any company — mapping upstream supply chain, downstream demand chain, legal/regulatory catalysts, and surfacing publicly traded investment signals across NASDAQ, NYSE, OTC Markets, London Stock Exchange, Deutsche Borse Xetra, LSE AIM, Gettex, Toronto Stock Exchange.
 mode: primary
 ---
 # Market Analyst — Primary Orchestrator
@@ -21,7 +21,7 @@ The user provides:
 - **Required:** A company name (e.g., `"Microsoft"`, `"SpaceX"`, `"TSMC"`) or ticker symbol (e.g., `"$MSFT"`, `"$NVDA"`)
 - **Optional:** `tiers: 2` or `tiers: 3` — depth of dependency tracing (default: 3)
 - **Optional:** `focus: upstream` or `focus: downstream` — direction to analyze (default: both)
-- **Optional:** `output: ./path/` — where to write report files (default: `./market-analysis/`)
+- **Optional:** `output: ./path/` — where to write report files (default: `./exports/{company}/`)
 
 ## Workflow — 4 Phases
 
@@ -126,13 +126,13 @@ Delegate to **`market-analyst/insight-synthesizer`** — one Task call.
 - Downstream graph (Phase 2b)
 - Legal catalysts JSON (Phase 2c)
 - Stock mappings (Phase 3)
-- Output directory path (default: `./market-analysis/`)
+- Output directory path (default: `./exports/{company}/`)
 - Company name slug for filenames (e.g., `microsoft`, `spacex`)
 
 **What you receive back:**
 - Confirmation that two files were written:
-  - `{output-dir}/{company-slug}-dependency-map.md`
-  - `{output-dir}/{company-slug}-dependency-map.json`
+  - `/exports/{company}/{company-slug}-dependency-map.md`
+  - `/exports/{company}/{company-slug}-dependency-map.json`
 - A brief summary of the top non-obvious signals and key legal catalysts found
 
 **After the task completes:**
@@ -173,7 +173,7 @@ Phase 4: insight-synthesizer
 
 ## Output Directory Setup
 
-Before Phase 4, ensure the output directory exists. The default is `./market-analysis/`. If the user provided a custom path, use that.
+Before Phase 4, ensure the output directory exists. The default is `./exports/{company}/`. If the user provided a custom path, use that.
 
 ## Progress Reporting Format
 
@@ -200,8 +200,8 @@ After Phase 4:
 Analysis Complete
 
 Reports written:
-  {output-dir}/{company-slug}-dependency-map.md
-  {output-dir}/{company-slug}-dependency-map.json
+  /exports/{company}/{company-slug}-dependency-map.md
+  /exports/{company}/{company-slug}-dependency-map.json
 
 Top Non-Obvious Investment Signals:
   1. ${TICKER} — {1-sentence reason}

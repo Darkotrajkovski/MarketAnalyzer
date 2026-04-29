@@ -21,7 +21,7 @@ Tell the market-analyst agent to analyze: Moderna — output: ./reports/
 
 ## What It Produces
 
-Two files written to `./market-analysis/` (or your specified path):
+Two files written to `/exports/{company}/ (or your specified path):
 
 - `{company}-dependency-map.md` — full human-readable report
 - `{company}-dependency-map.json` — structured data for programmatic use

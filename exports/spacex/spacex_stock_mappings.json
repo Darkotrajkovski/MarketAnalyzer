@@ -1,0 +1,1738 @@
+{
+  "subjectCompany": "Space Exploration Technologies Corporation (d/b/a SpaceX)",
+  "totalSecuritiesIdentified": 122,
+  "totalStocks": 106,
+  "totalETFs": 16,
+  "globalExchanges": ["NYSE", "NASDAQ", "LSE", "TSE", "TSX", "ASX", "KRX", "EPA", "SWX", "STO", "JSE", "IDX", "MIL", "FRA", "HKEX", "CSE", "OSE"],
+  "convictionBreakdown": {"HIGH": 24, "MEDIUM": 58, "LOW": 24},
+  "exchangeBreakdown": {"NYSE": 50, "NASDAQ": 20, "LSE": 9, "TSE": 6, "EPA": 3, "IDX": 3, "JSE": 3, "HKEX": 2, "TSX": 2, "ASX": 1, "CSE": 1, "KRX": 1, "MIL": 1, "OSE": 1, "STO": 1, "SWX": 1},
+  "stackedSignals": [
+    {
+      "ticker": "LIN",
+      "name": "Linde plc",
+      "exchange": "NYSE",
+      "dependencyNodes": ["helium-high-purity", "argon-high-purity", "liquid-oxygen-lox", "industrial-gas-air-separation-plants", "argon-production-as-air-separation-byproduct", "global-krypton-xenon-production"],
+      "note": "Linde appears in 6 upstream dependency nodes — industrial gases are a cross-cutting chokepoint across SpaceX's launch operations, manufacturing, and Starlink ground infrastructure"
+    },
+    {
+      "ticker": "APD",
+      "name": "Air Products and Chemicals, Inc.",
+      "exchange": "NYSE",
+      "dependencyNodes": ["helium-high-purity", "liquid-oxygen-lox", "helium-extraction-from-natural-gas", "industrial-gas-air-separation-plants"],
+      "note": "APD appears in 4 upstream nodes — major helium and cryogenic gas supplier to aerospace and NASA, direct competitor to Linde in space launch gas supply"
+    },
+    {
+      "ticker": "RKLB",
+      "name": "Rocket Lab USA, Inc.",
+      "exchange": "NASDAQ",
+      "dependencyNodes": ["space-grade-solar-cells", "satellite-component-manufacturers", "commercial-satellite-operators"],
+      "note": "RKLB appears in 3 nodes — vertically integrated space solar cells (via SolAero acquisition), satellite components, and launch services; both a supplier and competitor to SpaceX"
+    },
+    {
+      "ticker": "STM",
+      "name": "STMicroelectronics N.V.",
+      "exchange": "NYSE",
+      "dependencyNodes": ["rf-semiconductor-chips", "terafab-semiconductor-supply-chain"],
+      "note": "STM appears in 2 nodes — disclosed Tier 1 supplier of 5B+ chips to SpaceX for Starlink user terminals and satellites, with shipments expected to double"
+    },
+    {
+      "ticker": "CRS",
+      "name": "Carpenter Technology Corporation",
+      "exchange": "NYSE",
+      "dependencyNodes": ["nickel-superalloys", "molybdenum-chromium-alloy-steels", "gas-atomized-metal-powders", "metal-additive-manufacturing-systems"],
+      "note": "CRS appears in 4 nodes — specialty alloys (nickel, cobalt, titanium), gas-atomized metal powders for AM, and Carpenter Additive division"
+    },
+    {
+      "ticker": "FCX",
+      "name": "Freeport-McMoRan Inc.",
+      "exchange": "NYSE",
+      "dependencyNodes": ["copper-mining-electrodeposited-copper-foil", "global-copper-refining-smelting-concentration", "pcb-laminate-materials"],
+      "note": "FCX appears in 3 nodes — world's largest publicly traded copper producer, copper is critical for PCB laminates, electronics, and wiring across all SpaceX systems"
+    },
+    {
+      "ticker": "GLEN.L",
+      "name": "Glencore plc",
+      "exchange": "LSE",
+      "dependencyNodes": ["chromium-mining-processing", "tungsten-tantalum-radiation-shielding", "cobalt-supply-chain"],
+      "note": "Glencore appears in 3 nodes — diversified mining giant with major chrome (via Merafe JV), cobalt, and copper operations"
+    }
+  ],
+  "stockMappings": [
+    {
+      "dependencyNodeId": "nickel-superalloys-inconel-718-625",
+      "dependencyLabel": "Nickel Superalloys (Inconel 718, Inconel 625)",
+      "direction": "upstream",
+      "category": "Metals & Alloys",
+      "obviousnessRating": "moderate",
+      "stocks": [
+        {
+          "ticker": "CRS",
+          "name": "Carpenter Technology Corporation",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "HIGH",
+          "thesis": "Carpenter Technology is a leading producer of premium specialty alloys including nickel, cobalt, and titanium alloys for aerospace and defense; its Specialty Alloys Operations segment directly serves rocket engine and aerospace applications requiring Inconel-class superalloys.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "BHP",
+          "name": "BHP Group Limited",
+          "exchange": "NYSE",
+          "country": "Australia",
+          "convictionLevel": "MEDIUM",
+          "thesis": "BHP operates the Nickel West operations in Western Australia, a major nickel producer feeding the global superalloy supply chain; indirect exposure through nickel commodity pricing driven by aerospace demand.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "VALE",
+          "name": "Vale S.A.",
+          "exchange": "NYSE",
+          "country": "Brazil",
+          "convictionLevel": "LOW",
+          "thesis": "Vale is a major nickel producer through Vale Base Metals (including PT Vale Indonesia), but nickel is a small portion of its diversified portfolio dominated by iron ore.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "INCO.JK",
+          "name": "PT Vale Indonesia Tbk",
+          "exchange": "IDX",
+          "country": "Indonesia",
+          "convictionLevel": "MEDIUM",
+          "thesis": "PT Vale Indonesia is a pure-play integrated nickel mining and processing company; Indonesian laterite nickel ore is the dominant feedstock for global Class 1 nickel refining used in aerospace superalloys.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "copper-chromium-niobium-alloy-grcop-42",
+      "dependencyLabel": "Copper-Chromium-Niobium Alloy (GRCop-42)",
+      "direction": "upstream",
+      "category": "Metals & Alloys",
+      "obviousnessRating": "moderate",
+      "stocks": [
+        {
+          "ticker": "FCX",
+          "name": "Freeport-McMoRan Inc.",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "MEDIUM",
+          "thesis": "FCX is the world's largest publicly traded copper producer; copper is the primary base metal in GRCop-42 alloys used in rocket engine combustion chambers and nozzles.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "AAL.L",
+          "name": "Anglo American plc",
+          "exchange": "LSE",
+          "country": "UK",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Anglo American owns the Catalão niobium mine in Brazil, one of only three primary niobium producers globally, supplying the critical niobium component for GRCop-42 copper-chromium-niobium alloys.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "3993.HK",
+          "name": "CMOC Group Limited",
+          "exchange": "HKEX",
+          "country": "China",
+          "convictionLevel": "MEDIUM",
+          "thesis": "CMOC operates the Catalão niobium mine in Brazil (acquired from Anglo American), making it one of only three primary niobium producers globally and a key source for aerospace copper-chromium-niobium alloys.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "aluminum-lithium-alloys",
+      "dependencyLabel": "Aluminum-Lithium Alloys",
+      "direction": "upstream",
+      "category": "Metals & Alloys",
+      "obviousnessRating": "obvious",
+      "stocks": [
+        {
+          "ticker": "CSTM",
+          "name": "Constellium SE",
+          "exchange": "NYSE",
+          "country": "France",
+          "convictionLevel": "HIGH",
+          "thesis": "Constellium's Aerospace & Transportation segment produces high-value aluminum products including aluminum-lithium alloys specifically for aerospace structural applications; it is the most focused publicly traded pure-play on aerospace aluminum.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "AA",
+          "name": "Alcoa Corporation",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Alcoa is a global aluminum producer with proprietary aerospace-grade alloy development; aluminum-lithium alloys represent a high-premium segment within its broader aluminum portfolio.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "ALB",
+          "name": "Albemarle Corporation",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Albemarle is the world's largest lithium producer; while ~80% of lithium goes to EV batteries, the remaining ~20% feeds aluminum-lithium aerospace alloys and other specialty applications.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "SQM",
+          "name": "Sociedad Química y Minera de Chile S.A.",
+          "exchange": "NYSE",
+          "country": "Chile",
+          "convictionLevel": "LOW",
+          "thesis": "SQM is the second-largest lithium producer globally with ~17% market share; lithium for aerospace Al-Li alloys is a very small fraction of its total production, dominated by battery-grade lithium.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "molybdenum-chromium-alloy-steels",
+      "dependencyLabel": "Molybdenum & Chromium Alloy Steels",
+      "direction": "upstream",
+      "category": "Metals & Alloys",
+      "obviousnessRating": "moderate",
+      "stocks": [
+        {
+          "ticker": "306200.KS",
+          "name": "SeAH Steel Corp",
+          "exchange": "KRX",
+          "country": "South Korea",
+          "convictionLevel": "HIGH",
+          "thesis": "SeAH Steel has a disclosed 3-5 year supply agreement with SpaceX for chromium, nickel, alloy steels, and titanium; as Korea's largest special alloy maker with VIM/VAR/ESR production lines, it is a direct Tier 1 supplier.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "ALM",
+          "name": "Almonty Industries Inc.",
+          "exchange": "NASDAQ",
+          "country": "Canada",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Almonty has an exclusive molybdenum offtake agreement with SeAH M&S from its Sangdong project; as SeAH supplies SpaceX, Almonty's molybdenum indirectly feeds the SpaceX supply chain.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "SSW.J",
+          "name": "Sibanye-Stillwater Limited",
+          "exchange": "JSE",
+          "country": "South Africa",
+          "convictionLevel": "LOW",
+          "thesis": "Sibanye-Stillwater produces chrome as a byproduct of PGM mining; chrome is used in alloy steels for aerospace applications but represents a small fraction of Sibanye's revenue.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "MRF.J",
+          "name": "Merafe Resources Limited",
+          "exchange": "JSE",
+          "country": "South Africa",
+          "convictionLevel": "LOW",
+          "thesis": "Merafe is a ferrochrome producer in JV with Glencore; chrome is a key alloying element in high-strength steels used in aerospace structures.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "helium-high-purity",
+      "dependencyLabel": "Helium (High-Purity)",
+      "direction": "upstream",
+      "category": "Industrial Gases",
+      "obviousnessRating": "non-obvious",
+      "stocks": [
+        {
+          "ticker": "LIN",
+          "name": "Linde plc",
+          "exchange": "NYSE",
+          "country": "Ireland",
+          "convictionLevel": "HIGH",
+          "thesis": "Linde operates a major air separation plant in Mims, FL that supplies every SpaceX Florida launch; it signed a long-term agreement with SpaceX for bulk industrial gases including helium, LOX, and nitrogen, with a 50% capacity expansion underway.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "APD",
+          "name": "Air Products and Chemicals, Inc.",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "HIGH",
+          "thesis": "Air Products is the world's largest helium supplier and a NASA helium contract holder; it supplies high-pressure helium for rocket pressurization and purge systems, with proprietary pumping systems capable of 6,000 psi delivery.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "liquid-oxygen-lox",
+      "dependencyLabel": "Liquid Oxygen (LOX)",
+      "direction": "upstream",
+      "category": "Propellants",
+      "obviousnessRating": "obvious",
+      "stocks": [
+        {
+          "ticker": "LIN",
+          "name": "Linde plc",
+          "exchange": "NYSE",
+          "country": "Ireland",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Linde supplies LOX directly from its Mims, FL air separation plant to SpaceX launches; LOX is the oxidizer for both Falcon 9 (with RP-1) and Starship (with liquid methane).",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "APD",
+          "name": "Air Products and Chemicals, Inc.",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Air Products produces LOX at multiple US facilities and is a major aerospace gas supplier; however, Linde has the proximate Florida location advantage for SpaceX launches.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "AI.PA",
+          "name": "Air Liquide S.A.",
+          "exchange": "EPA",
+          "country": "France",
+          "convictionLevel": "LOW",
+          "thesis": "Air Liquide is the world's second-largest industrial gases company and produces LOX globally; exposure to US launch operations is limited relative to Linde's direct SpaceX agreement.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "argon-high-purity",
+      "dependencyLabel": "Argon (High-Purity)",
+      "direction": "upstream",
+      "category": "Industrial Gases",
+      "obviousnessRating": "non-obvious",
+      "stocks": [
+        {
+          "ticker": "LIN",
+          "name": "Linde plc",
+          "exchange": "NYSE",
+          "country": "Ireland",
+          "convictionLevel": "HIGH",
+          "thesis": "Linde is the world's largest industrial gas company and a leading argon producer; SpaceX is likely the world's largest consumer of argon for electric propulsion (Hall-effect and ion thrusters on Starlink satellites), welding, and additive manufacturing.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "rf-semiconductor-chips-gan-sic-stm32",
+      "dependencyLabel": "RF Semiconductor Chips (GaN, SiC, STM32 MCUs)",
+      "direction": "upstream",
+      "category": "Semiconductors",
+      "obviousnessRating": "moderate",
+      "stocks": [
+        {
+          "ticker": "STM",
+          "name": "STMicroelectronics N.V.",
+          "exchange": "NYSE",
+          "country": "Switzerland",
+          "convictionLevel": "HIGH",
+          "thesis": "STMicroelectronics has shipped 5B+ chips to SpaceX over 10 years for Starlink user terminals and satellites, including RF front-end modules, STM32 MCUs, and secure elements; deliveries are expected to double in the next two years, making this a meaningful and scaling revenue stream.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "WOLF",
+          "name": "Wolfspeed, Inc.",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Wolfspeed is a leading SiC substrate and device manufacturer; SiC power devices are used in satellite power systems and ground infrastructure, though direct SpaceX exposure is not confirmed.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "ON",
+          "name": "ON Semiconductor Corporation",
+          "exchange": "NASDAQ",
+          "country": "US",
+          "convictionLevel": "LOW",
+          "thesis": "ON Semiconductor is a major SiC and power management IC supplier for aerospace and defense; indirect exposure to the broader space electronics supply chain.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "space-grade-solar-cells",
+      "dependencyLabel": "Space-Grade Solar Cells (GaInP/GaAs/Ge Triple-Junction)",
+      "direction": "upstream",
+      "category": "Electronics & Photovoltaics",
+      "obviousnessRating": "moderate",
+      "stocks": [
+        {
+          "ticker": "RKLB",
+          "name": "Rocket Lab USA, Inc.",
+          "exchange": "NASDAQ",
+          "country": "US",
+          "convictionLevel": "HIGH",
+          "thesis": "Rocket Lab acquired SolAero, one of only two US producers of space-grade triple-junction solar cells; its Albuquerque facility produces >1 MWe/year of space solar cells powering 1,100+ satellites in orbit, with $23.9M CHIPS Act funding to double production capacity.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "BA",
+          "name": "The Boeing Company",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Boeing owns Spectrolab, the world's leading merchant supplier of space solar cells with 6.5M+ cells delivered; however, Spectrolab is a tiny fraction of Boeing's $70B+ revenue base.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "6954.T",
+          "name": "Fanuc Corporation",
+          "exchange": "TSE",
+          "country": "Japan",
+          "convictionLevel": "LOW",
+          "thesis": "Fanuc produces semiconductor manufacturing equipment including laser systems; indirect exposure to compound semiconductor production for space solar cells.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "pcb-laminate-materials",
+      "dependencyLabel": "PCB Laminate Materials (Copper Foil, Epoxy Resin, Fiberglass)",
+      "direction": "upstream",
+      "category": "Electronics Materials",
+      "obviousnessRating": "non-obvious",
+      "stocks": [
+        {
+          "ticker": "ROG",
+          "name": "Rogers Corporation",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "HIGH",
+          "thesis": "Rogers Corporation leads in high-frequency PCB laminates (CuClad, RO4000 series) used in RF/microwave applications including satellite communications; its advanced electronic materials are critical for Starlink user terminal phased-array antennas and satellite RF electronics.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "metal-additive-manufacturing-systems",
+      "dependencyLabel": "Metal Additive Manufacturing Systems (Velo3D Sapphire)",
+      "direction": "upstream",
+      "category": "Additive Manufacturing",
+      "obviousnessRating": "moderate",
+      "stocks": [
+        {
+          "ticker": "VELO",
+          "name": "Velo3D, Inc.",
+          "exchange": "NASDAQ",
+          "country": "US",
+          "convictionLevel": "HIGH",
+          "thesis": "Velo3D is a strategic partner to SpaceX for metal 3D printing; its Sapphire systems are used to manufacture mission-critical rocket engine components, and the company specifically cites SpaceX in its investor materials as a key reference customer.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "DDD",
+          "name": "The 3D Systems Corporation",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "LOW",
+          "thesis": "3D Systems is a metal AM competitor but does not appear to have direct SpaceX exposure; provides thematic exposure to the additive manufacturing trend.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "MTLS",
+          "name": "Materialise NV",
+          "exchange": "NASDAQ",
+          "country": "Belgium",
+          "convictionLevel": "LOW",
+          "thesis": "Materialise provides AM software and services; indirect thematic exposure to the metal additive manufacturing supply chain.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "precision-cnc-machine-tools",
+      "dependencyLabel": "Precision CNC Machine Tools",
+      "direction": "upstream",
+      "category": "Capital Equipment",
+      "obviousnessRating": "moderate",
+      "stocks": [
+        {
+          "ticker": "6141.T",
+          "name": "DMG Mori Co., Ltd.",
+          "exchange": "TSE",
+          "country": "Japan",
+          "convictionLevel": "MEDIUM",
+          "thesis": "DMG Mori is a global leader in 5-axis machining centers and additive manufacturing hybrid machines; its machines are widely used in aerospace manufacturing for precision rocket and satellite components.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "6954.T",
+          "name": "Fanuc Corporation",
+          "exchange": "TSE",
+          "country": "Japan",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Fanuc is the world's leading CNC control systems and industrial robotics manufacturer; its CNC systems are embedded in machine tools used across the aerospace manufacturing ecosystem.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "6503.T",
+          "name": "Mitsubishi Electric Corporation",
+          "exchange": "TSE",
+          "country": "Japan",
+          "convictionLevel": "LOW",
+          "thesis": "Mitsubishi Electric produces CNC systems and factory automation equipment; indirect exposure to precision manufacturing for aerospace.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "rare-earth-elements",
+      "dependencyLabel": "Rare Earth Elements (Neodymium, Praseodymium, Dysprosium, Terbium)",
+      "direction": "upstream",
+      "category": "Critical Minerals",
+      "obviousnessRating": "non-obvious",
+      "stocks": [
+        {
+          "ticker": "MP",
+          "name": "MP Materials Corp.",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "HIGH",
+          "thesis": "MP Materials operates the Mountain Pass rare earth mine, the only integrated rare earth mining and processing facility in the Western Hemisphere; rare earth magnets are critical for satellite reaction wheels, electric motors, and Starlink terminal components.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "LYC.AX",
+          "name": "Lynas Rare Earths Limited",
+          "exchange": "ASX",
+          "country": "Australia",
+          "convictionLevel": "HIGH",
+          "thesis": "Lynas is the largest rare earth producer outside China, operating the Mt Weld mine and Malaysian processing facility; it is a strategic non-Chinese source of neodymium-praseodymium (NdPr) critical for aerospace and defense permanent magnets.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "tungsten-tantalum-radiation-shielding",
+      "dependencyLabel": "Tungsten & Tantalum (Radiation Shielding)",
+      "direction": "upstream",
+      "category": "Critical Minerals",
+      "obviousnessRating": "non-obvious",
+      "stocks": [
+        {
+          "ticker": "ALM",
+          "name": "Almonty Industries Inc.",
+          "exchange": "NASDAQ",
+          "country": "Canada",
+          "convictionLevel": "HIGH",
+          "thesis": "Almonty is bringing the Sangdong tungsten mine in South Korea into commercial production; it is expected to supply over 80% of global non-China tungsten upon full capacity, directly addressing defense and aerospace supply chain security needs.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "GLEN.L",
+          "name": "Glencore plc",
+          "exchange": "LSE",
+          "country": "UK",
+          "convictionLevel": "LOW",
+          "thesis": "Glencore produces tantalum as a byproduct of its diversified mining operations; tantalum is used in capacitors and radiation shielding for space electronics.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "launch-insurance-reinsurance",
+      "dependencyLabel": "Launch Insurance & Reinsurance",
+      "direction": "upstream",
+      "category": "Financial Services",
+      "obviousnessRating": "non-obvious",
+      "stocks": [
+        {
+          "ticker": "HSX.L",
+          "name": "Hiscox Ltd",
+          "exchange": "LSE",
+          "country": "Bermuda",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Hiscox is a Lloyd's market leader in space insurance, co-leading the Llift Space consortium for NewSpace launches; as SpaceX launches increase, the space insurance market (~$600M annually, growing ~9% CAGR) expands proportionally.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "BEZ.L",
+          "name": "Beazley plc",
+          "exchange": "LSE",
+          "country": "UK",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Beazley is a leading Lloyd's syndicate with specialty risk underwriting capability including space insurance; benefits from increasing launch cadence and satellite constellation deployment.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "WTW",
+          "name": "Willis Towers Watson Public Limited Company",
+          "exchange": "NASDAQ",
+          "country": "UK",
+          "convictionLevel": "LOW",
+          "thesis": "WTW owns Howden, which recently launched a dedicated space insurance brokerage unit targeting the $600M space insurance market; very small fraction of WTW's total revenue.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "starlink-ground-station-gateway-terminals",
+      "dependencyLabel": "Starlink Ground Station Gateway Terminals",
+      "direction": "upstream",
+      "category": "Telecom Infrastructure",
+      "obviousnessRating": "moderate",
+      "stocks": [
+        {
+          "ticker": "LHX",
+          "name": "L3Harris Technologies, Inc.",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "MEDIUM",
+          "thesis": "L3Harris is a leading supplier of satellite communication ground terminals and RF equipment for defense and commercial applications; benefits from growing ground infrastructure buildout supporting LEO constellations like Starlink.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "VZ",
+          "name": "Verizon Communications Inc.",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "LOW",
+          "thesis": "Verizon partners with Starlink for backhaul connectivity in rural areas; indirect beneficiary of Starlink ground station expansion.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "test-measurement-equipment",
+      "dependencyLabel": "Test & Measurement Equipment",
+      "direction": "upstream",
+      "category": "Test Equipment",
+      "obviousnessRating": "moderate",
+      "stocks": [
+        {
+          "ticker": "TTD",
+          "name": "Teledyne Technologies Incorporated",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Teledyne's Instrumentation segment produces electronic test and measurement equipment including network analyzers and environmental testing systems used in aerospace and semiconductor development; its Aerospace & Defense Electronics segment also supplies radiation-hardened space electronics.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "KEYS",
+          "name": "Keysight Technologies, Inc.",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Keysight is a leading electronic test and measurement company; its RF and microwave test equipment is essential for satellite communications testing, including phased-array antenna characterization for Starlink terminals.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "texas-power-grid-infrastructure-ercot",
+      "dependencyLabel": "Texas Power Grid Infrastructure (ERCOT)",
+      "direction": "upstream",
+      "category": "Energy & Power Infrastructure",
+      "obviousnessRating": "non-obvious",
+      "stocks": [
+        {
+          "ticker": "VST",
+          "name": "Vistra Corp.",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Vistra is the largest competitive power generator in ERCOT, with significant natural gas and nuclear capacity in Texas; SpaceX's Starbase facility at Boca Chica depends on ERCOT grid power for manufacturing and launch operations.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "PWR",
+          "name": "Quanta Services, Inc.",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Quanta Services is the largest specialty contractor for electric power infrastructure in North America, with significant Texas operations; builds and maintains transmission and distribution infrastructure supporting ERCOT grid expansion.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "nickel-ore-mining",
+      "dependencyLabel": "Nickel Ore Mining",
+      "direction": "upstream",
+      "category": "Mining & Raw Materials",
+      "obviousnessRating": "non-obvious",
+      "stocks": [
+        {
+          "ticker": "BHP",
+          "name": "BHP Group Limited",
+          "exchange": "NYSE",
+          "country": "Australia",
+          "convictionLevel": "MEDIUM",
+          "thesis": "BHP operates Nickel West in Western Australia, one of the world's largest integrated nickel operations supplying Class 1 nickel for superalloys used in aerospace and rocket manufacturing.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "INCO.JK",
+          "name": "PT Vale Indonesia Tbk",
+          "exchange": "IDX",
+          "country": "Indonesia",
+          "convictionLevel": "MEDIUM",
+          "thesis": "PT Vale Indonesia is Indonesia's leading integrated nickel mining and processing company; Indonesian laterite nickel is the dominant global feedstock for Class 1 nickel refining.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "niobium-mining",
+      "dependencyLabel": "Niobium Mining",
+      "direction": "upstream",
+      "category": "Mining & Raw Materials",
+      "obviousnessRating": "non-obvious",
+      "stocks": [
+        {
+          "ticker": "AAL.L",
+          "name": "Anglo American plc",
+          "exchange": "LSE",
+          "country": "UK",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Anglo American owns the Catalão niobium mine in Brazil — one of only three primary niobium mines globally — producing ferro-niobium critical for high-strength alloy steels used in aerospace structures.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "3993.HK",
+          "name": "CMOC Group Limited",
+          "exchange": "HKEX",
+          "country": "China",
+          "convictionLevel": "MEDIUM",
+          "thesis": "CMOC acquired the Catalão niobium mine from Anglo American; with CBMM controlling ~85% of global production and being privately held, CMOC is the closest publicly traded pure-play on niobium.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "copper-mining-copper-foil",
+      "dependencyLabel": "Copper Mining & Electrodeposited Copper Foil Production",
+      "direction": "upstream",
+      "category": "Mining & Raw Materials",
+      "obviousnessRating": "non-obvious",
+      "stocks": [
+        {
+          "ticker": "FCX",
+          "name": "Freeport-McMoRan Inc.",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "HIGH",
+          "thesis": "FCX is the world's largest publicly traded copper producer; copper is essential for PCB laminates, electrical wiring, electronics, and satellite power systems across all SpaceX vehicles and Starlink satellites.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "SCCO",
+          "name": "Southern Copper Corporation",
+          "exchange": "NYSE",
+          "country": "Mexico",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Southern Copper has the largest copper reserves in the industry with extremely low production costs; rising copper demand from electronics, aerospace, and AI infrastructure directly benefits SCCO.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "epoxy-resin-ptfe-production",
+      "dependencyLabel": "Epoxy Resin & PTFE (Teflon) Production",
+      "direction": "upstream",
+      "category": "Specialty Chemicals & Polymers",
+      "obviousnessRating": "non-obvious",
+      "stocks": [
+        {
+          "ticker": "CC",
+          "name": "The Chemours Company",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "HIGH",
+          "thesis": "Chemours owns the Teflon brand and is a leading PTFE producer; PTFE is used for wire insulation, seals, and coatings in aerospace and rocket applications where extreme temperature and chemical resistance are required.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "DD",
+          "name": "DuPont de Nemours, Inc.",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "MEDIUM",
+          "thesis": "DuPont produces specialty polymers and epoxy materials used in aerospace and electronics; its Diversified Industrials segment serves high-performance applications including aerospace.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "gallium-germanium-mining-refining",
+      "dependencyLabel": "Gallium & Germanium Mining/Refining",
+      "direction": "upstream",
+      "category": "Critical Minerals",
+      "obviousnessRating": "non-obvious",
+      "stocks": [
+        {
+          "ticker": "5N.PL",
+          "name": "5N Plus Inc.",
+          "exchange": "TSX",
+          "country": "Canada",
+          "convictionLevel": "HIGH",
+          "thesis": "5N Plus acquired AZUR SPACE Solar Power (a space solar cell producer) and is a major refiner of gallium and germanium — critical materials for triple-junction space solar cells and RF semiconductor devices used in satellite communications.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "GLEN.L",
+          "name": "Glencore plc",
+          "exchange": "LSE",
+          "country": "UK",
+          "convictionLevel": "LOW",
+          "thesis": "Glencore produces germanium as a byproduct of zinc mining; germanium is critical for space-grade solar cells and RF electronics but is a tiny fraction of Glencore's revenue.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "ipg-photonics-fiber-lasers",
+      "dependencyLabel": "IPG Photonics High-Power Fiber Lasers",
+      "direction": "upstream",
+      "category": "Optics & Photonics",
+      "obviousnessRating": "non-obvious",
+      "stocks": [
+        {
+          "ticker": "IPGP",
+          "name": "IPG Photonics Corporation",
+          "exchange": "NASDAQ",
+          "country": "US",
+          "convictionLevel": "HIGH",
+          "thesis": "IPG Photonics dominates high-power fiber lasers used in metal additive manufacturing systems including Velo3D Sapphire printers; its Crossbow directed energy systems also serve defense applications, and ~12.5% of revenue now comes from high-margin medical and defense segments.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "abb-robotics-industrial-automation",
+      "dependencyLabel": "ABB Robotics & Industrial Automation",
+      "direction": "upstream",
+      "category": "Industrial Automation",
+      "obviousnessRating": "non-obvious",
+      "stocks": [
+        {
+          "ticker": "ABBN.SW",
+          "name": "ABB Ltd",
+          "exchange": "SWX",
+          "country": "Switzerland",
+          "convictionLevel": "MEDIUM",
+          "thesis": "ABB is a global leader in industrial robotics and automation; its robots are used in aerospace manufacturing for welding, assembly, and quality inspection across rocket and satellite production lines.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "gas-atomized-metal-powders",
+      "dependencyLabel": "Gas-Atomized Metal Powders",
+      "direction": "upstream",
+      "category": "Materials Manufacturing",
+      "obviousnessRating": "non-obvious",
+      "stocks": [
+        {
+          "ticker": "CRS",
+          "name": "Carpenter Technology Corporation",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "HIGH",
+          "thesis": "Carpenter Additive is a leading producer of gas-atomized metal powders for additive manufacturing, with a joint venture with Sandvik; its powdersranger® line serves aerospace AM applications including rocket engine components.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "SAND.ST",
+          "name": "Sandvik AB",
+          "exchange": "STO",
+          "country": "Sweden",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Sandvik is the #1 global provider of gas-atomized metal powder for additive manufacturing with 50+ years in powder atomization; its Osprey brand supplies Inconel 718, 316L, and Ti-6Al-4V powders for aerospace AM.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "natural-gas-supply-texas-power",
+      "dependencyLabel": "Natural Gas Supply for Texas Power Generation",
+      "direction": "upstream",
+      "category": "Energy & Resource Extraction",
+      "obviousnessRating": "non-obvious",
+      "stocks": [
+        {
+          "ticker": "ET",
+          "name": "Energy Transfer LP",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Energy Transfer operates ~140,000 miles of pipeline across 44 states including extensive Texas intrastate gas pipelines that power the ERCOT grid; SpaceX's Texas operations depend on reliable natural gas supply for power generation.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "EPD",
+          "name": "Enterprise Products Partners L.P.",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Enterprise Products processes ~7.8 Bcf/d of natural gas daily and operates extensive Texas midstream infrastructure; benefits from growing Texas power demand driven by data center and aerospace manufacturing expansion.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "subsea-fiber-optic-cable-infrastructure",
+      "dependencyLabel": "Subsea Fiber Optic Cable Infrastructure",
+      "direction": "upstream",
+      "category": "Telecom Infrastructure",
+      "obviousnessRating": "non-obvious",
+      "stocks": [
+        {
+          "ticker": "PRY.MI",
+          "name": "Prysmian S.p.A.",
+          "exchange": "MIL",
+          "country": "Italy",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Prysmian is the world's largest cable manufacturer including subsea fiber optic systems; Starlink ground stations and backhaul connectivity depend on subsea and terrestrial fiber infrastructure for global internet backbone connections.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "global-krypton-xenon-production",
+      "dependencyLabel": "Global Krypton & Xenon Production",
+      "direction": "upstream",
+      "category": "Industrial Gases",
+      "obviousnessRating": "non-obvious",
+      "stocks": [
+        {
+          "ticker": "LIN",
+          "name": "Linde plc",
+          "exchange": "NYSE",
+          "country": "Ireland",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Linde is a leading producer of rare gases including krypton and xenon as byproducts of air separation; xenon is the propellant for electric ion and Hall-effect thrusters used on Starlink satellites for orbital station-keeping.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "nasa-human-spaceflight-program",
+      "dependencyLabel": "NASA Human Spaceflight Program",
+      "direction": "downstream",
+      "category": "Government/Military",
+      "obviousnessRating": "obvious",
+      "stocks": [
+        {
+          "ticker": "LMT",
+          "name": "Lockheed Martin Corporation",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Lockheed Martin's Space segment builds the Orion spacecraft for NASA's Artemis program; as a prime NASA contractor, LMT benefits from overall growth in the NASA human spaceflight budget that also funds SpaceX's Commercial Crew and HLS contracts.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "BA",
+          "name": "The Boeing Company",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Boeing's CST-100 Starliner is SpaceX's direct competitor for NASA Commercial Crew, but overall NASA human spaceflight budget growth benefits the entire ecosystem; Boeing also provides ISS modules and deep space systems.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "us-military-space-operations-starshield",
+      "dependencyLabel": "U.S. Military Space Operations (Starshield/Golden Dome)",
+      "direction": "downstream",
+      "category": "Government/Military",
+      "obviousnessRating": "obvious",
+      "stocks": [
+        {
+          "ticker": "PLTR",
+          "name": "Palantir Technologies Inc.",
+          "exchange": "NASDAQ",
+          "country": "US",
+          "convictionLevel": "HIGH",
+          "thesis": "Palantir's Maven Smart System integrates with Anduril's Lattice platform for AI-driven national security; as DoD expands space-based ISR and missile tracking capabilities that complement Starshield, Palantir's defense AI revenue (up 77% YoY in US government) directly benefits.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "LHX",
+          "name": "L3Harris Technologies, Inc.",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "MEDIUM",
+          "thesis": "L3Harris is building 40+ satellites in backlog for defense/intelligence customers including missile warning and tracking; its space electronics and communication subsystems complement the military space architecture that Starshield operates within.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "NOC",
+          "name": "Northrop Grumman Corporation",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Northrop Grumman is a prime contractor for US Space Force programs including the Space Development Agency's Proliferated Warfighter Space Architecture; benefits from the overall expansion of military space spending.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "LMT",
+          "name": "Lockheed Martin Corporation",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Lockheed Martin is a major defense space contractor with satellite and missile defense systems; the Golden Dome missile defense architecture creates demand for space-based sensors and interceptors that complement Starshield's surveillance role.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "global-maritime-shipping",
+      "dependencyLabel": "Global Maritime Shipping (Maersk, Seaspan, etc.)",
+      "direction": "downstream",
+      "category": "Telecommunications",
+      "obviousnessRating": "moderate",
+      "stocks": [
+        {
+          "ticker": "MAERSK-B.CO",
+          "name": "A.P. Moller-Maersk A/S",
+          "exchange": "CSE",
+          "country": "Denmark",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Maersk uses Starlink Maritime for fleet connectivity; Starlink's maritime connectivity solutions are being adopted by major shipping lines, creating a recurring revenue stream for SpaceX's Starlink division.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "commercial-aviation-connectivity",
+      "dependencyLabel": "Commercial Aviation Connectivity",
+      "direction": "downstream",
+      "category": "Telecommunications",
+      "obviousnessRating": "moderate",
+      "stocks": [
+        {
+          "ticker": "GDLN",
+          "name": "Gogo Inc. (now part of Intelsat/SES)",
+          "exchange": "NASDAQ",
+          "country": "US",
+          "convictionLevel": "LOW",
+          "thesis": "Aviation connectivity providers are adopting Starlink's aviation terminals; however, most aviation IFEC providers are privately held or part of larger conglomerates.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "SESG.PA",
+          "name": "SES S.A.",
+          "exchange": "EPA",
+          "country": "Luxembourg",
+          "convictionLevel": "MEDIUM",
+          "thesis": "SES coexists with Starlink in aviation connectivity (SES Cruise mPOWERED + Starlink PRO on cruise ships); while a competitor, SES also partners with Starlink in multi-orbit solutions, benefiting from overall LEO market growth.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "emerging-market-telecom",
+      "dependencyLabel": "Emerging Market Telecom (Airtel Africa, Vodacom)",
+      "direction": "downstream",
+      "category": "Telecommunications",
+      "obviousnessRating": "moderate",
+      "stocks": [
+        {
+          "ticker": "AAF.L",
+          "name": "Airtel Africa plc",
+          "exchange": "LSE",
+          "country": "UK",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Airtel Africa is a Starlink reseller partner in multiple African markets; Starlink's emerging market expansion drives data backhaul demand and creates distribution partnerships that boost Airtel's connectivity revenue.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "VOD.L",
+          "name": "Vodacom Group Limited",
+          "exchange": "JSE",
+          "country": "South Africa",
+          "convictionLevel": "LOW",
+          "thesis": "Vodacom is a Starlink partner in African markets; benefits from expanded connectivity ecosystem but Starlink represents a small incremental revenue driver.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "orbital-ai-data-centers-xai",
+      "dependencyLabel": "Orbital AI Data Centers (xAI)",
+      "direction": "downstream",
+      "category": "AI/Compute",
+      "obviousnessRating": "non-obvious",
+      "stocks": [
+        {
+          "ticker": "RKLB",
+          "name": "Rocket Lab USA, Inc.",
+          "exchange": "NASDAQ",
+          "country": "US",
+          "convictionLevel": "HIGH",
+          "thesis": "Rocket Lab introduced advanced silicon solar arrays to power gigawatt-scale space-based data centers; as xAI and other companies explore orbital AI compute, Rocket Lab's solar array technology becomes critical enabling infrastructure.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "commercial-satellite-operators",
+      "dependencyLabel": "Commercial Satellite Operators (SES, Iridium)",
+      "direction": "downstream",
+      "category": "Space Economy",
+      "obviousnessRating": "obvious",
+      "stocks": [
+        {
+          "ticker": "IRDM",
+          "name": "Iridium Communications Inc.",
+          "exchange": "NASDAQ",
+          "country": "US",
+          "convictionLevel": "LOW",
+          "thesis": "Iridium is a satellite operator competing with Starlink in IoT and direct-to-device; SpaceX's Starlink Direct-to-Cell threatens Iridium's consumer satellite phone niche, causing Iridium to withdraw its $1B 2030 service revenue target — a negative competitive impact.",
+          "direction": "negative",
+          "isETF": false
+        },
+        {
+          "ticker": "SESG.PA",
+          "name": "SES S.A.",
+          "exchange": "EPA",
+          "country": "Luxembourg",
+          "convictionLevel": "LOW",
+          "thesis": "SES operates GEO and MEO satellites that compete with Starlink for backhaul and enterprise connectivity; while competition exists, SES also integrates Starlink into multi-orbit solutions for cruise and aviation.",
+          "direction": "negative",
+          "isETF": false
+        },
+        {
+          "ticker": "VSAT",
+          "name": "Viasat, Inc.",
+          "exchange": "NASDAQ",
+          "country": "US",
+          "convictionLevel": "LOW",
+          "thesis": "Viasat operates high-throughput GEO satellites and competes with Starlink in broadband connectivity; Starlink's lower-cost LEO model puts pricing pressure on Viasat's traditional GEO business.",
+          "direction": "negative",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "earth-observation-sar-satellite-companies",
+      "dependencyLabel": "Earth Observation/SAR Satellite Companies",
+      "direction": "downstream",
+      "category": "Space Economy",
+      "obviousnessRating": "moderate",
+      "stocks": [
+        {
+          "ticker": "RKLB",
+          "name": "Rocket Lab USA, Inc.",
+          "exchange": "NASDAQ",
+          "country": "US",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Rocket Lab manufactures spacecraft and components for Earth observation missions; as a satellite manufacturer and launch provider, it directly benefits from the growing EO satellite market that SpaceX launches serve.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "MAXR",
+          "name": "Maxar Technologies (now part of Advent/Adlont)",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "LOW",
+          "thesis": "Maxar was a leading Earth observation company (now taken private); Planet Labs (PL) is the closest public pure-play in Earth observation, benefiting from growing satellite imagery demand.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "defense-primes",
+      "dependencyLabel": "Defense Primes (Palantir, Anduril, Northrop, Lockheed)",
+      "direction": "downstream",
+      "category": "Government/Military",
+      "obviousnessRating": "moderate",
+      "stocks": [
+        {
+          "ticker": "PLTR",
+          "name": "Palantir Technologies Inc.",
+          "exchange": "NASDAQ",
+          "country": "US",
+          "convictionLevel": "HIGH",
+          "thesis": "Palantir partners with Anduril and serves the same DoD customers that use Starshield; its AI platform is central to the modernized defense architecture that SpaceX's Starshield enables, with US government revenue growing 77% YoY.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "LMT",
+          "name": "Lockheed Martin Corporation",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Lockheed Martin has a record $194B backlog and is the largest defense prime; benefits from overall defense spending growth driven by the same geopolitical dynamics that fuel demand for Starshield and military space capabilities.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "GD",
+          "name": "General Dynamics Corporation",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "MEDIUM",
+          "thesis": "General Dynamics is a defense prime with significant space and communications systems businesses; its +11% return over the past year reflects steady defense demand.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "terafab-semiconductor-supply-chain",
+      "dependencyLabel": "Terafab Semiconductor Supply Chain",
+      "direction": "downstream",
+      "category": "Semiconductors",
+      "obviousnessRating": "non-obvious",
+      "stocks": [
+        {
+          "ticker": "STM",
+          "name": "STMicroelectronics N.V.",
+          "exchange": "NYSE",
+          "country": "Switzerland",
+          "convictionLevel": "MEDIUM",
+          "thesis": "STMicroelectronics is the disclosed chip supplier to SpaceX's Starlink and is well-positioned to supply the Terafab JV with Tesla and xAI for custom semiconductor needs in satellite and AI applications.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "RKLB",
+          "name": "Rocket Lab USA, Inc.",
+          "exchange": "NASDAQ",
+          "country": "US",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Rocket Lab is expanding space-grade semiconductor manufacturing with $23.9M CHIPS Act funding to double compound semiconductor production; competes in the same space-grade semiconductor ecosystem that Terafab targets.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "autonomous-vehicle-connectivity",
+      "dependencyLabel": "Autonomous Vehicle Connectivity",
+      "direction": "downstream",
+      "category": "Automotive/Tech",
+      "obviousnessRating": "non-obvious",
+      "stocks": [
+        {
+          "ticker": "TSLA",
+          "name": "Tesla, Inc.",
+          "exchange": "NASDAQ",
+          "country": "US",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Tesla is a partner with SpaceX in the Terafab semiconductor JV and xAI; Starlink connectivity enables Tesla FSD data collection and OTA updates in areas without terrestrial coverage, creating a synergistic ecosystem.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "texas-space-coast-economic-ecosystem",
+      "dependencyLabel": "Texas Space Coast Economic Ecosystem",
+      "direction": "downstream",
+      "category": "Geographic Economies",
+      "obviousnessRating": "non-obvious",
+      "stocks": [
+        {
+          "ticker": "VST",
+          "name": "Vistra Corp.",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Vistra is the largest ERCOT power generator with significant Texas presence; the Texas Space Coast economic expansion (SpaceX Starbase, semiconductor fabs, data centers) drives power demand in the region.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "florida-space-coast-economic-ecosystem",
+      "dependencyLabel": "Florida Space Coast Economic Ecosystem",
+      "direction": "downstream",
+      "category": "Geographic Economies",
+      "obviousnessRating": "non-obvious",
+      "stocks": [
+        {
+          "ticker": "LIN",
+          "name": "Linde plc",
+          "exchange": "NYSE",
+          "country": "Ireland",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Linde's Mims, FL air separation plant expansion (50% capacity increase) directly serves the Florida Space Coast; the plant supplies SpaceX launches and serves aerospace, healthcare, and manufacturing customers across the region.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "satellite-component-manufacturers",
+      "dependencyLabel": "Satellite Component Manufacturers",
+      "direction": "downstream",
+      "category": "Space Economy",
+      "obviousnessRating": "moderate",
+      "stocks": [
+        {
+          "ticker": "RKLB",
+          "name": "Rocket Lab USA, Inc.",
+          "exchange": "NASDAQ",
+          "country": "US",
+          "convictionLevel": "HIGH",
+          "thesis": "Rocket Lab manufactures spacecraft components including reaction wheels, star trackers, radios, separation systems, and solar power solutions; its space systems segment is growing rapidly with $1.85B backlog (+73% YoY).",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "TTD",
+          "name": "Teledyne Technologies Incorporated",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Teledyne's Aerospace & Defense Electronics segment produces radiation-hardened electronics and satellite communication subsystems; its Space & Airborne Systems capabilities directly serve the satellite component supply chain.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "space-insurance-market",
+      "dependencyLabel": "Space Insurance Market",
+      "direction": "downstream",
+      "category": "Finance/Insurance",
+      "obviousnessRating": "non-obvious",
+      "stocks": [
+        {
+          "ticker": "HSX.L",
+          "name": "Hiscox Ltd",
+          "exchange": "LSE",
+          "country": "Bermuda",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Hiscox is a Lloyd's market leader in space insurance; the global space insurance market (~$600M) is projected to grow ~9% CAGR driven by increased launch activity from SpaceX and other NewSpace companies.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "BEZ.L",
+          "name": "Beazley plc",
+          "exchange": "LSE",
+          "country": "UK",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Beazley operates through Lloyd's syndicates and provides specialty risk coverage including space insurance; benefits from growing launch and satellite insurance premiums.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "rural-broadband-isps",
+      "dependencyLabel": "Rural Broadband ISPs",
+      "direction": "downstream",
+      "category": "Telecommunications",
+      "obviousnessRating": "moderate",
+      "stocks": [
+        {
+          "ticker": "LUMN",
+          "name": "Lumen Technologies, Inc.",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "LOW",
+          "thesis": "Lumen operates rural broadband infrastructure that could partner with or compete against Starlink; indirect beneficiary of the broader rural broadband connectivity market expansion.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "financial-trading-low-latency-networks",
+      "dependencyLabel": "Financial Trading Low-Latency Networks",
+      "direction": "downstream",
+      "category": "Finance/Tech",
+      "obviousnessRating": "non-obvious",
+      "stocks": [
+        {
+          "ticker": "CME",
+          "name": "CME Group Inc.",
+          "exchange": "NASDAQ",
+          "country": "US",
+          "convictionLevel": "LOW",
+          "thesis": "CME Group operates futures and options exchanges that benefit from lower-latency connectivity; Starlink's low-latency LEO network could enable trading in previously underserved geographic areas.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "emergency-response-disaster-relief",
+      "dependencyLabel": "Emergency Response/Disaster Relief Communications",
+      "direction": "downstream",
+      "category": "Government/Social",
+      "obviousnessRating": "moderate",
+      "stocks": [
+        {
+          "ticker": "LHX",
+          "name": "L3Harris Technologies, Inc.",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "MEDIUM",
+          "thesis": "L3Harris provides resilient communication solutions for emergency response and disaster relief; Starlink's use in disaster scenarios expands the overall market for emergency communications infrastructure.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "maritime-recovery-infrastructure-drone-ships",
+      "dependencyLabel": "Maritime Recovery Infrastructure (Drone Ships)",
+      "direction": "upstream",
+      "category": "Logistics & Maritime",
+      "obviousnessRating": "moderate",
+      "stocks": [
+        {
+          "ticker": "KMTUY",
+          "name": "Kongsberg Maritime AS",
+          "exchange": "OSE",
+          "country": "Norway",
+          "convictionLevel": "LOW",
+          "thesis": "Kongsberg provides autonomous marine systems and maritime robotics; thematic exposure to autonomous maritime operations including vessel recovery and positioning.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "indonesian-nickel-laterite-processing",
+      "dependencyLabel": "Indonesian Nickel Laterite Processing",
+      "direction": "upstream",
+      "category": "Metallurgical Processing",
+      "obviousnessRating": "non-obvious",
+      "stocks": [
+        {
+          "ticker": "INCO.JK",
+          "name": "PT Vale Indonesia Tbk",
+          "exchange": "IDX",
+          "country": "Indonesia",
+          "convictionLevel": "MEDIUM",
+          "thesis": "PT Vale Indonesia processes Indonesian nickel laterite into nickel matte, the primary feedstock for Class 1 nickel used in Inconel superalloys for rocket engines.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "chinese-gallium-germanium-refining",
+      "dependencyLabel": "Chinese Gallium/Germanium Refining",
+      "direction": "upstream",
+      "category": "Geopolitical Supply Chain",
+      "obviousnessRating": "non-obvious",
+      "stocks": [
+        {
+          "ticker": "5N.PL",
+          "name": "5N Plus Inc.",
+          "exchange": "TSX",
+          "country": "Canada",
+          "convictionLevel": "HIGH",
+          "thesis": "5N Plus is a major non-Chinese refiner of gallium and germanium; as China restricts Ga/Ge exports (critical for space solar cells and RF semiconductors), 5N Plus benefits from supply chain diversification demand.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "japanese-precision-manufacturing-components",
+      "dependencyLabel": "Japanese Precision Manufacturing Components",
+      "direction": "upstream",
+      "category": "Precision Manufacturing",
+      "obviousnessRating": "non-obvious",
+      "stocks": [
+        {
+          "ticker": "6954.T",
+          "name": "Fanuc Corporation",
+          "exchange": "TSE",
+          "country": "Japan",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Fanuc produces precision CNC controls, servo motors, and robots used in aerospace component manufacturing; Japanese precision manufacturing is critical for rocket engine turbopumps and satellite mechanisms.",
+          "direction": "positive",
+          "isETF": false
+        },
+        {
+          "ticker": "6141.T",
+          "name": "DMG Mori Co., Ltd.",
+          "exchange": "TSE",
+          "country": "Japan",
+          "convictionLevel": "MEDIUM",
+          "thesis": "DMG Mori manufactures precision machine tools including 5-axis machining centers used for aerospace components; Japanese machine tools are widely used in rocket and satellite manufacturing worldwide.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "silica-sand-mining",
+      "dependencyLabel": "Silica Sand Mining",
+      "direction": "upstream",
+      "category": "Mining & Raw Materials",
+      "obviousnessRating": "non-obvious",
+      "stocks": [
+        {
+          "ticker": "U.S. Silica (private)",
+          "name": "No direct public pure-play",
+          "exchange": "N/A",
+          "country": "US",
+          "convictionLevel": "LOW",
+          "thesis": "Silica sand is the raw material for fiberglass and glass production; no meaningful public pure-play exists, exposure is via diversified materials companies.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "echostar-spectrum-acquisition",
+      "dependencyLabel": "EchoStar Spectrum Acquisition ($19.6B)",
+      "direction": "downstream",
+      "category": "Space Economy",
+      "obviousnessRating": "non-obvious",
+      "stocks": [
+        {
+          "ticker": "SATS",
+          "name": "EchoStar Corporation",
+          "exchange": "NASDAQ",
+          "country": "US",
+          "convictionLevel": "HIGH",
+          "thesis": "EchoStar is selling AWS-3 and H-block spectrum to SpaceX for $19.6B, enabling Starlink Direct-to-Cell services; the deal is pending FCC approval and represents a massive catalyst for EchoStar's cash position while supercharging SpaceX's D2D capabilities.",
+          "direction": "positive",
+          "isETF": false
+        }
+      ]
+    },
+    {
+      "dependencyNodeId": "competiting-launch-providers",
+      "dependencyLabel": "Competing Launch Providers (ULA, Blue Origin)",
+      "direction": "downstream",
+      "category": "Space Economy",
+      "obviousnessRating": "obvious",
+      "stocks": [
+        {
+          "ticker": "BA",
+          "name": "The Boeing Company",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Boeing is a 50% owner of ULA (United Launch Alliance), SpaceX's primary US competitor for government and commercial launches; however, ULA faces increasing competitive pressure from SpaceX's lower-cost reusable rockets.",
+          "direction": "negative",
+          "isETF": false
+        },
+        {
+          "ticker": "LMT",
+          "name": "Lockheed Martin Corporation",
+          "exchange": "NYSE",
+          "country": "US",
+          "convictionLevel": "MEDIUM",
+          "thesis": "Lockheed Martin is the other 50% owner of ULA; while ULA remains the incumbent for national security launches, SpaceX's price advantage and flight cadence are eroding ULA's market share.",
+          "direction": "negative",
+          "isETF": false
+        }
+      ]
+    }
+  ],
+  "etfMappings": [
+    {
+      "ticker": "UFO",
+      "name": "Procure Space ETF",
+      "exchange": "NASDAQ",
+      "convictionLevel": "HIGH",
+      "thesis": "UFO is the most direct space economy ETF, holding aerospace and satellite companies that benefit from SpaceX's expansion of the overall space market; provides diversified exposure to the space supply chain.",
+      "sectorsCovered": ["Space Economy", "Aerospace", "Satellites"]
+    },
+    {
+      "ticker": "ARKX",
+      "name": "ARK Space Exploration & Innovation ETF",
+      "exchange": "NYSE",
+      "convictionLevel": "HIGH",
+      "thesis": "ARKX is managed by ARK Invest and holds space exploration and innovation companies including rocket manufacturers, satellite operators, and space technology enablers; benefits from the SpaceX-driven expansion of the space economy.",
+      "sectorsCovered": ["Space Economy", "Innovation", "Aerospace"]
+    },
+    {
+      "ticker": "ITA",
+      "name": "iShares U.S. Aerospace & Defense ETF",
+      "exchange": "NYSE",
+      "convictionLevel": "MEDIUM",
+      "thesis": "ITA holds the largest US aerospace and defense companies including Lockheed Martin, Boeing, RTX, and L3Harris; provides broad exposure to the defense primes that benefit from military space spending growth.",
+      "sectorsCovered": ["Aerospace", "Defense"]
+    },
+    {
+      "ticker": "XAR",
+      "name": "SPDR S&P Aerospace & Defense ETF",
+      "exchange": "NYSE",
+      "convictionLevel": "MEDIUM",
+      "thesis": "XAR uses equal-weight methodology across aerospace and defense stocks, giving more exposure to mid-cap defense companies than ITA; benefits from overall defense spending growth.",
+      "sectorsCovered": ["Aerospace", "Defense"]
+    },
+    {
+      "ticker": "SOXX",
+      "name": "iShares Semiconductor ETF",
+      "exchange": "NASDAQ",
+      "convictionLevel": "MEDIUM",
+      "thesis": "SOXX provides broad semiconductor exposure including STMicroelectronics; useful for diversified semiconductor supply chain exposure but dilutes specific SpaceX-related picks.",
+      "sectorsCovered": ["Semiconductors"]
+    },
+    {
+      "ticker": "SMH",
+      "name": "VanEck Semiconductor ETF",
+      "exchange": "NASDAQ",
+      "convictionLevel": "MEDIUM",
+      "thesis": "SMH is the largest semiconductor ETF with heavy weighting in leading-edge chip companies; captures the broader semiconductor demand driven by space, AI, and electronics.",
+      "sectorsCovered": ["Semiconductors"]
+    },
+    {
+      "ticker": "REMX",
+      "name": "VanEck Rare Earth/Strategic Metals ETF",
+      "exchange": "NYSE",
+      "convictionLevel": "MEDIUM",
+      "thesis": "REMX provides diversified exposure to rare earth and strategic metals producers including MP Materials and Lynas; critical for aerospace magnet and electronics supply chain security.",
+      "sectorsCovered": ["Rare Earths", "Strategic Metals"]
+    },
+    {
+      "ticker": "LIT",
+      "name": "Global X Lithium & Battery Tech ETF",
+      "exchange": "NYSE",
+      "convictionLevel": "LOW",
+      "thesis": "LIT provides lithium mining exposure (Albemarle, SQM); however, SpaceX's lithium exposure (Al-Li alloys) is a small fraction of total lithium demand dominated by EV batteries.",
+      "sectorsCovered": ["Lithium", "Battery Technology"]
+    },
+    {
+      "ticker": "COPX",
+      "name": "Global X Copper Miners ETF",
+      "exchange": "NYSE",
+      "convictionLevel": "MEDIUM",
+      "thesis": "COPX provides diversified copper mining exposure including Freeport-McMoRan and Southern Copper; copper is essential for electronics, PCBs, and wiring across all SpaceX systems.",
+      "sectorsCovered": ["Copper Mining"]
+    },
+    {
+      "ticker": "XME",
+      "name": "SPDR S&P Metals & Mining ETF",
+      "exchange": "NYSE",
+      "convictionLevel": "LOW",
+      "thesis": "XME provides broad metals and mining exposure; indirect and diluted exposure to SpaceX-relevant metals like nickel, chromium, and molybdenum.",
+      "sectorsCovered": ["Metals", "Mining"]
+    },
+    {
+      "ticker": "PICK",
+      "name": "iShares MSCI Global Metals & Mining Producers ETF",
+      "exchange": "NASDAQ",
+      "convictionLevel": "LOW",
+      "thesis": "PICK provides global metals and mining exposure including BHP, Rio Tinto, and Vale; very broad and diluted exposure to SpaceX-relevant critical minerals.",
+      "sectorsCovered": ["Global Mining", "Metals"]
+    },
+    {
+      "ticker": "GRID",
+      "name": "First Trust NASDAQ Clean Edge Smart Grid Infrastructure Index Fund",
+      "exchange": "NASDAQ",
+      "convictionLevel": "LOW",
+      "thesis": "GRID provides exposure to smart grid and electrical infrastructure companies; indirect exposure to the power infrastructure buildout supporting Texas Space Coast operations.",
+      "sectorsCovered": ["Smart Grid", "Power Infrastructure"]
+    },
+    {
+      "ticker": "PAVE",
+      "name": "Global X U.S. Infrastructure Development ETF",
+      "exchange": "NASDAQ",
+      "convictionLevel": "LOW",
+      "thesis": "PAVE provides US infrastructure exposure including Quanta Services and other construction/engineering firms; indirect exposure to space port and ground infrastructure buildout.",
+      "sectorsCovered": ["Infrastructure", "Construction"]
+    },
+    {
+      "ticker": "XLB",
+      "name": "Materials Select Sector SPDR Fund",
+      "exchange": "NYSE",
+      "convictionLevel": "LOW",
+      "thesis": "XLB provides materials sector exposure including chemicals, metals, and mining; broad exposure to the raw materials supply chain feeding aerospace manufacturing.",
+      "sectorsCovered": ["Materials", "Chemicals", "Metals"]
+    },
+    {
+      "ticker": "ROBO",
+      "name": "ROBO Global Robotics and Automation Index ETF",
+      "exchange": "NYSE",
+      "convictionLevel": "LOW",
+      "thesis": "ROBO provides exposure to robotics and automation companies including ABB and Fanuc; indirect exposure to industrial automation used in aerospace manufacturing.",
+      "sectorsCovered": ["Robotics", "Industrial Automation"]
+    },
+    {
+      "ticker": "IFRA",
+      "name": "iShares U.S. Infrastructure ETF",
+      "exchange": "NYSE",
+      "convictionLevel": "LOW",
+      "thesis": "IFRA provides broad US infrastructure exposure; indirect thematic exposure to the infrastructure buildout supporting the expanding space economy.",
+      "sectorsCovered": ["Infrastructure"]
+    }
+  ]
+}

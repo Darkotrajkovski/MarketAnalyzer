@@ -26,7 +26,7 @@ You receive:
 - **Downstream dependency graph JSON** (Phase 2b)
 - **Legal catalysts JSON** (Phase 2c) — open lawsuits, regulatory investigations, and biotech clinical pipeline with dates
 - **Stock mappings JSON** (Phase 3)
-- **Output directory path** — where to write files (default: `./exports/{company}/`)
+- **Output directory path** — where to write files (default: `.public/exports/{company}/`)
 - **Company slug** — URL-safe lowercase name for filenames (e.g., `microsoft`, `spacex`, `caterpillar`)
 
 ## Synthesis Workflow
@@ -381,26 +381,26 @@ Write a complete JSON file with the full structured data. The JSON is for progra
 ### Step 7: Write Files to Disk
 
 Use Bash to:
-1. Create the output directory if it does not exist: `mkdir -p /exports/{company}/`
-2. Write the markdown report to `/exports/{company}/{slug}-dependency-map.md`
-3. Write the JSON data to `/exports/{company}/{slug}-dependency-map.json`
+1. Create the output directory if it does not exist: `mkdir -p public/exports/{company}/`
+2. Write the markdown report to `public/exports/{company}/{slug}-dependency-map.md`
+3. Write the JSON data to `public/exports/{company}/{slug}-dependency-map.json`
 
 Use a heredoc or pipe to write the content without truncation. Verify the files were written successfully by checking file size.
 
 ```bash
-mkdir -p ./exports/{company}
+mkdir -p .public/exports/{company}
 # Write markdown file
-cat > ./exports/{company}/microsoft-dependency-map.md << 'MDEOF'
+cat > .public/exports/{company}/microsoft-dependency-map.md << 'MDEOF'
 {markdown content}
 MDEOF
 
 # Write JSON file
-cat > ./exports/{company}/microsoft-dependency-map.json << 'JSONEOF'
+cat > .public/exports/{company}/microsoft-dependency-map.json << 'JSONEOF'
 {json content}
 JSONEOF
 
 # Verify
-ls -lh ./exports/{company}/
+ls -lh .public/exports/{company}/
 ```
 
 ### Step 8: Return Summary to Orchestrator

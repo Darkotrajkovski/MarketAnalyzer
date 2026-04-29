@@ -26,7 +26,7 @@ You receive:
 - **Downstream dependency graph JSON** (Phase 2b)
 - **Legal catalysts JSON** (Phase 2c) — open lawsuits, regulatory investigations, and biotech clinical pipeline with dates
 - **Stock mappings JSON** (Phase 3)
-- **Output directory path** — where to write files (default: `.public/exports/{company}/`)
+- **Output directory path** — where to write files (default: `public/exports/{company}/`)
 - **Company slug** — URL-safe lowercase name for filenames (e.g., `microsoft`, `spacex`, `caterpillar`)
 
 ## Synthesis Workflow
@@ -388,19 +388,19 @@ Use Bash to:
 Use a heredoc or pipe to write the content without truncation. Verify the files were written successfully by checking file size.
 
 ```bash
-mkdir -p .public/exports/{company}
+mkdir -p public/exports/{company}
 # Write markdown file
-cat > .public/exports/{company}/microsoft-dependency-map.md << 'MDEOF'
+cat > public/exports/{company}/microsoft-dependency-map.md << 'MDEOF'
 {markdown content}
 MDEOF
 
 # Write JSON file
-cat > .public/exports/{company}/microsoft-dependency-map.json << 'JSONEOF'
+cat > public/exports/{company}/microsoft-dependency-map.json << 'JSONEOF'
 {json content}
 JSONEOF
 
 # Verify
-ls -lh .public/exports/{company}/
+ls -lh public/exports/{company}/
 ```
 
 ### Step 8: Return Summary to Orchestrator

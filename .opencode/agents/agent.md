@@ -223,3 +223,4 @@ Key Legal Catalysts:
 - Do NOT batch progress reports — always summarize to the user after each phase before moving to the next.
 - Do NOT omit the output file paths from the final report — the user needs to know where the files were written.
 - Do NOT skip reporting legal catalysts in the final summary — they are as important as stock signals.
+- Do NOT write files to disk in any phase except Phase 4 — **only the insight-synthesizer writes output files**. All other agents return JSON via the task system only. If a subagent attempts to write files, instruct it not to.

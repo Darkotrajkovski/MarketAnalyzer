@@ -217,13 +217,23 @@ A security appearing in 3+ dependency nodes is a **stacked signal** — note it 
 
 ## Output
 
+**DO NOT write any files to disk.** Return the JSON object as your task output only. The orchestrator will pass it to the insight-synthesizer (Phase 4), which is the only agent that writes output files.
+
+**IMPORTANT field name conventions:**
+- Use `"conviction"` (NOT `convictionLevel`) for the conviction string (e.g., `"HIGH"`, `"MEDIUM"`, `"LOW"`)
+- Use `"tickers"` (NOT `stocks`) for the array of mapped securities per dependency node
+- Use `"dependencyNodes"` for the array of node IDs in stacked signals
+
 Return a structured JSON object:
 
 ```json
 {
   "subjectCompany": "Microsoft Corporation",
   "totalSecuritiesIdentified": 28,
+  "totalStocks": 20,
+  "totalETFs": 8,
   "globalExchanges": ["NYSE", "NASDAQ", "LSE", "TSE", "EPA", "SWX", "KSE", "AMS"],
+  "convictionBreakdown": {"HIGH": 8, "MEDIUM": 12, "LOW": 8},
   "stackedSignals": [
     {
       "ticker": "LIN",
@@ -237,11 +247,11 @@ Return a structured JSON object:
     {
       "dependencyNodeId": "euv-lithography",
       "dependencyLabel": "EUV Lithography Machines",
-      "tier": "upstream-tier3",
+      "tier": "tier3",
       "direction": "upstream",
       "category": "Electronics & Semiconductors",
       "obviousnessRating": "non-obvious",
-      "stocks": [
+      "tickers": [
         {
           "ticker": "ASML",
           "name": "ASML Holding N.V.",
@@ -281,11 +291,11 @@ Return a structured JSON object:
     {
       "dependencyNodeId": "grain-oriented-electrical-steel",
       "dependencyLabel": "Grain-Oriented Electrical Steel (GOES)",
-      "tier": "upstream-tier3",
+      "tier": "tier3",
       "direction": "upstream",
       "category": "Raw Materials & Commodities",
       "obviousnessRating": "non-obvious",
-      "stocks": [
+      "tickers": [
         {
           "ticker": "CLF",
           "name": "Cleveland-Cliffs Inc.",

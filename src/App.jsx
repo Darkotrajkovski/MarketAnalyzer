@@ -1,13 +1,12 @@
 import { useState, useEffect } from 'react'
 
-// Glob all JSON files inside exports folders to discover companies at build time
 const companyFiles = import.meta.glob('/public/exports/*/*.json', { eager: true, import: 'default' })
 
 function App() {
   const [companies, setCompanies] = useState([])
   const [selectedCompany, setSelectedCompany] = useState('')
   const [activeTab, setActiveTab] = useState(0)
-  const [data, setData] = useState({ downstream: null, stocks: null, dependency: null })
+  const [data, setData] = useState(null)
   const [loading, setLoading] = useState(false)
 
   useEffect(() => {
@@ -25,14 +24,10 @@ function App() {
     if (!selectedCompany) return
     setLoading(true)
     const base = `/exports/${selectedCompany}/`
-    Promise.all([
-      fetch(base + `${selectedCompany}_downstream_map.json`).then(r => r.json()).catch(() => null),
-      fetch(base + `${selectedCompany}_stock_mappings.json`).then(r => r.json()).catch(() => null),
-      fetch(base + `${selectedCompany}-dependency-map.json`).then(r => r.json()).catch(() => null)
-    ]).then(([downstream, stocks, dependency]) => {
-      setData({ downstream, stocks, dependency })
-      setLoading(false)
-    })
+    fetch(base + `${selectedCompany}-dependency-map.json`)
+      .then(r => r.json())
+      .then(json => { setData(json); setLoading(false) })
+      .catch(() => { setData(null); setLoading(false) })
   }, [selectedCompany])
 
   return (
@@ -75,9 +70,9 @@ function App() {
           </div>
         ) : (
           <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700">
-            {activeTab === 0 && <DownstreamMap data={data.downstream} />}
-            {activeTab === 1 && <StockMappings data={data.stocks} />}
-            {activeTab === 2 && <DependencyMap data={data.dependency} />}
+            {activeTab === 0 && <DownstreamMap data={data} />}
+            {activeTab === 1 && <StockMappings data={data} />}
+            {activeTab === 2 && <DependencyMap data={data} />}
           </div>
         )}
       </div>
@@ -86,37 +81,48 @@ function App() {
 }
 
 function DownstreamMap({ data }) {
-  if (!data) return <EmptyState message="No downstream map data available" />
+  if (!data || !data.downstreamGraph) return <EmptyState message="No downstream map data available" />
+
+  const tiers = data.downstreamGraph.tiers || {}
+  const nodes = []
+  if (tiers.tier1) tiers.tier1.forEach(n => nodes.push({ ...n, tier: 1 }))
+  if (tiers.tier2) tiers.tier2.forEach(n => nodes.push({ ...n, tier: 2 }))
+  if (tiers.tier3) tiers.tier3.forEach(n => nodes.push({ ...n, tier: 3 }))
+
+  const summary = data.downstreamGraph.summary || {}
+
   return (
     <div className="p-6">
       <div className="mb-6">
-        <h2 className="text-xl font-semibold mb-2">{data.companyName}</h2>
+        <h2 className="text-xl font-semibold mb-2">{data.metadata?.subjectCompany || 'Unknown'}</h2>
         <div className="flex gap-4 text-sm text-gray-500">
-          <span>Direction: <span className="font-medium text-gray-700 dark:text-gray-300">{data.direction}</span></span>
-          <span>Tiers: <span className="font-medium text-gray-700 dark:text-gray-300">{data.tiersAnalyzed}</span></span>
-          <span>Nodes: <span className="font-medium text-gray-700 dark:text-gray-300">{data.downstreamNodes?.length || 0}</span></span>
+          <span>Direction: <span className="font-medium text-gray-700 dark:text-gray-300">downstream</span></span>
+          <span>Tiers: <span className="font-medium text-gray-700 dark:text-gray-300">{data.metadata?.tiersAnalyzed || 3}</span></span>
+          <span>Nodes: <span className="font-medium text-gray-700 dark:text-gray-300">{summary.totalNodesIdentified || nodes.length}</span></span>
         </div>
       </div>
       <div className="space-y-4">
-        {(data.downstreamNodes || []).map((node, i) => (
+        {nodes.map((node, i) => (
           <div key={i} className="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600">
             <div className="flex items-start justify-between mb-2">
-              <h3 className="font-semibold text-lg">{node.name}</h3>
+              <h3 className="font-semibold text-lg">{node.label || node.name || node.id}</h3>
               <div className="flex gap-2">
                 <span className={`px-2 py-0.5 text-xs rounded-full ${
                   node.tier === 1 ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400' :
                   node.tier === 2 ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400' :
                   'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
                 }`}>Tier {node.tier}</span>
-                <span className={`px-2 py-0.5 text-xs rounded-full ${
-                  node.strategicImportance === 'critical' ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400' :
-                  node.strategicImportance === 'high' ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400' :
-                  'bg-gray-100 text-gray-700 dark:bg-gray-600 dark:text-gray-300'
-                }`}>{node.strategicImportance}</span>
+                {node.dependencyStrength && (
+                  <span className={`px-2 py-0.5 text-xs rounded-full ${
+                    node.dependencyStrength === 'critical' ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400' :
+                    node.dependencyStrength === 'strong' ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400' :
+                    'bg-gray-100 text-gray-700 dark:bg-gray-600 dark:text-gray-300'
+                  }`}>{node.dependencyStrength}</span>
+                )}
               </div>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">{node.description}</p>
-            {node.representativeEntities && (
+            {node.representativeEntities && node.representativeEntities.length > 0 && (
               <div className="flex flex-wrap gap-1">
                 {node.representativeEntities.map((e, j) => (
                   <span key={j} className="px-2 py-1 bg-white dark:bg-gray-600 text-xs rounded border border-gray-200 dark:border-gray-500">{e}</span>
@@ -131,25 +137,28 @@ function DownstreamMap({ data }) {
 }
 
 function StockMappings({ data }) {
-  if (!data) return <EmptyState message="No stock mappings data available" />
+  if (!data || !data.stockMappings) return <EmptyState message="No stock mappings data available" />
+
+  const md = data.metadata || {}
+
   return (
     <div className="p-6">
       <div className="mb-6 grid grid-cols-4 gap-4">
         <div className="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg text-center">
-          <div className="text-2xl font-bold text-blue-600">{data.totalSecuritiesIdentified}</div>
+          <div className="text-2xl font-bold text-blue-600">{md.totalSecuritiesIdentified || 0}</div>
           <div className="text-sm text-gray-500">Total Securities</div>
         </div>
         <div className="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg text-center">
-          <div className="text-2xl font-bold text-green-600">{data.totalStocks}</div>
-          <div className="text-sm text-gray-500">Stocks</div>
+          <div className="text-2xl font-bold text-green-600">{md.highConvictionCount || 0}</div>
+          <div className="text-sm text-gray-500">High Conviction</div>
         </div>
         <div className="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg text-center">
-          <div className="text-2xl font-bold text-purple-600">{data.totalETFs}</div>
-          <div className="text-sm text-gray-500">ETFs</div>
+          <div className="text-2xl font-bold text-yellow-600">{md.mediumConvictionCount || 0}</div>
+          <div className="text-sm text-gray-500">Medium Conviction</div>
         </div>
         <div className="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg text-center">
-          <div className="text-2xl font-bold text-orange-600">{data.globalExchanges?.length || 0}</div>
-          <div className="text-sm text-gray-500">Exchanges</div>
+          <div className="text-2xl font-bold text-orange-600">{md.lowConvictionCount || 0}</div>
+          <div className="text-sm text-gray-500">Low Conviction</div>
         </div>
       </div>
 
@@ -166,10 +175,10 @@ function StockMappings({ data }) {
                     <span className="ml-2 text-xs text-gray-500">{signal.exchange}</span>
                   </div>
                   <span className="px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-xs rounded-full">
-                    {signal.dependencyNodes?.length || 0} nodes
+                    {signal.nodeCount || signal.nodes?.length || 0} nodes
                   </span>
                 </div>
-                <p className="text-sm text-gray-600 dark:text-gray-400">{signal.note}</p>
+                <p className="text-sm text-gray-600 dark:text-gray-400">{signal.combinedThesis || signal.note}</p>
               </div>
             ))}
           </div>
@@ -179,40 +188,47 @@ function StockMappings({ data }) {
       <div>
         <h3 className="text-lg font-semibold mb-3">Stock Mappings by Dependency</h3>
         <div className="space-y-4">
-          {(data.stockMappings || []).map((mapping, i) => (
-            <div key={i} className="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600">
-              <div className="flex items-center gap-2 mb-3">
-                <span className={`px-2 py-1 text-xs rounded-full ${
-                  mapping.direction === 'upstream' ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400' :
-                  'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
-                }`}>{mapping.direction}</span>
-                <span className="font-medium">{mapping.dependencyLabel}</span>
-                <span className="text-xs text-gray-500">{mapping.category}</span>
-              </div>
-              <div className="space-y-2">
-                {(mapping.stocks || []).map((stock, j) => (
-                  <div key={j} className="flex items-center justify-between p-2 bg-white dark:bg-gray-600 rounded border border-gray-200 dark:border-gray-500">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono font-medium">{stock.ticker}</span>
-                      <span className="text-sm">{stock.name}</span>
-                      <span className="text-xs text-gray-500">{stock.exchange}</span>
+          {data.stockMappings.map((mapping, i) => {
+            const tickers = mapping.tickers || mapping.stocks || []
+            return (
+              <div key={i} className="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600">
+                <div className="flex items-center gap-2 mb-3">
+                  <span className={`px-2 py-1 text-xs rounded-full ${
+                    mapping.direction === 'upstream' ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400' :
+                    'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
+                  }`}>{mapping.direction}</span>
+                  <span className="font-medium">{mapping.dependencyLabel}</span>
+                  <span className="text-xs text-gray-500">{mapping.category}</span>
+                  <span className={`px-2 py-0.5 text-xs rounded-full ${
+                    mapping.obviousnessRating === 'non-obvious' ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400' :
+                    mapping.obviousnessRating === 'moderate' ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400' :
+                    'bg-gray-100 text-gray-700 dark:bg-gray-600 dark:text-gray-300'
+                  }`}>{mapping.obviousnessRating}</span>
+                </div>
+                <div className="space-y-2">
+                  {tickers.map((stock, j) => (
+                    <div key={j} className="flex items-center justify-between p-2 bg-white dark:bg-gray-600 rounded border border-gray-200 dark:border-gray-500">
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono font-medium">{stock.ticker}</span>
+                        <span className="text-sm">{stock.name}</span>
+                        <span className="text-xs text-gray-500">{stock.exchange}</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className={`px-2 py-0.5 text-xs rounded-full ${
+                          stock.conviction === 'HIGH' ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400' :
+                          stock.conviction === 'MEDIUM' ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400' :
+                          'bg-gray-100 text-gray-700 dark:bg-gray-600 dark:text-gray-300'
+                        }`}>{stock.conviction || stock.convictionLevel}</span>
+                        {stock.benefitType && (
+                          <span className="text-xs text-gray-500">{stock.benefitType}</span>
+                        )}
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <span className={`px-2 py-0.5 text-xs rounded-full ${
-                        stock.convictionLevel === 'HIGH' ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400' :
-                        stock.convictionLevel === 'MEDIUM' ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400' :
-                        'bg-gray-100 text-gray-700 dark:bg-gray-600 dark:text-gray-300'
-                      }`}>{stock.convictionLevel}</span>
-                      <span className={`text-xs px-2 py-0.5 rounded-full ${
-                        stock.direction === 'positive' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' :
-                        'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400'
-                      }`}>{stock.direction}</span>
-                    </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </div>
@@ -221,85 +237,130 @@ function StockMappings({ data }) {
 
 function DependencyMap({ data }) {
   if (!data) return <EmptyState message="No dependency map data available" />
+
+  const md = data.metadata || {}
+  const totalNodes = (md.totalNodesUpstream || 0) + (md.totalNodesDownstream || 0)
+
   return (
     <div className="p-6">
-      {data.metadata && (
+      {md && (
         <div className="mb-6 p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
-          <h2 className="text-xl font-semibold mb-2">{data.metadata.companyName}</h2>
-          <div className="grid grid-cols-3 gap-4 text-sm">
-            <div>Nodes: <span className="font-semibold">{data.metadata.totalNodesMapped}</span></div>
-            <div>Stocks: <span className="font-semibold">{data.metadata.totalStocksIdentified}</span></div>
-            <div>Risk: <span className="font-semibold">{data.metadata.overallRiskProfile}</span></div>
+          <h2 className="text-xl font-semibold mb-2">{md.subjectCompany}</h2>
+          <div className="grid grid-cols-4 gap-4 text-sm">
+            <div>Nodes: <span className="font-semibold">{totalNodes}</span></div>
+            <div>Securities: <span className="font-semibold">{md.totalSecuritiesIdentified || 0}</span></div>
+            <div>Legal Risk: <span className="font-semibold">{md.legalRiskProfile || 'N/A'}</span></div>
+            <div>Ticker: <span className="font-semibold">{md.subjectTicker || 'N/A'}</span></div>
           </div>
         </div>
       )}
 
-      {data.topSignals && (
+      {data.nonObviousSignals && data.nonObviousSignals.length > 0 && (
         <div className="mb-6">
-          <h3 className="text-lg font-semibold mb-3">Top Signals</h3>
+          <h3 className="text-lg font-semibold mb-3">Non-Obvious Investment Signals</h3>
           <div className="space-y-3">
-            {(data.topSignals || []).map((signal, i) => (
+            {data.nonObviousSignals.map((signal, i) => (
               <div key={i} className="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600">
                 <div className="flex items-center justify-between mb-2">
                   <div>
-                    <span className="font-semibold">{signal.ticker}</span>
-                    <span className="ml-2 text-gray-600 dark:text-gray-400">{signal.name}</span>
-                    <span className="ml-2 px-2 py-0.5 bg-gray-200 dark:bg-gray-600 text-xs rounded">{signal.theme}</span>
+                    <span className="px-2 py-0.5 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 text-xs rounded font-semibold mr-2">#{signal.rank}</span>
+                    <span className="font-semibold">{signal.signalName}</span>
                   </div>
-                  <span className={`px-2 py-1 text-xs rounded-full ${
-                    signal.conviction === 'HIGH' ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400' :
-                    signal.conviction === 'MEDIUM_HIGH' ? 'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400' :
-                    'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400'
-                  }`}>{signal.conviction}</span>
+                  <div className="flex gap-2">
+                    <span className="font-mono text-sm font-medium">{signal.ticker}</span>
+                    <span className="text-xs text-gray-500">{signal.exchange}</span>
+                    <span className={`px-2 py-0.5 text-xs rounded-full ${
+                      signal.conviction === 'HIGH' ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400' :
+                      'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400'
+                    }`}>{signal.conviction}</span>
+                  </div>
                 </div>
-                <p className="text-sm text-gray-600 dark:text-gray-400">{signal.thesis}</p>
+                <p className="text-xs text-gray-500 mb-2">Chain: {signal.chain?.join(' → ')}</p>
+                <p className="text-sm text-gray-600 dark:text-gray-400">{signal.oneLiner}</p>
               </div>
             ))}
           </div>
         </div>
       )}
 
-      {data.supplyChainChokepoints && (
+      {data.rankedPicks && data.rankedPicks.length > 0 && (
         <div className="mb-6">
-          <h3 className="text-lg font-semibold mb-3">Supply Chain Chokepoints</h3>
+          <h3 className="text-lg font-semibold mb-3">Ranked Picks (Top 20)</h3>
           <div className="space-y-3">
-            {(data.supplyChainChokepoints || []).map((cp, i) => (
+            {data.rankedPicks.slice(0, 20).map((pick, i) => (
               <div key={i} className="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="font-semibold">{cp.node}</span>
-                  <span className={`px-2 py-0.5 text-xs rounded-full ${
-                    cp.risk.includes('single') ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400' :
-                    cp.risk.includes('geopolitical') ? 'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400' :
-                    'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400'
-                  }`}>{cp.risk}</span>
+                <div className="flex items-center justify-between mb-2">
+                  <div>
+                    <span className="px-2 py-0.5 bg-gray-200 dark:bg-gray-600 text-xs rounded font-semibold mr-2">#{pick.rank}</span>
+                    <span className="font-mono font-medium">{pick.ticker}</span>
+                    <span className="ml-2 text-gray-600 dark:text-gray-400">{pick.name}</span>
+                    <span className="ml-2 text-xs text-gray-500">{pick.exchange}</span>
+                  </div>
+                  <div className="flex gap-2">
+                    <span className={`px-2 py-0.5 text-xs rounded-full ${
+                      pick.conviction === 'HIGH' ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400' :
+                      pick.conviction === 'MEDIUM' ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400' :
+                      'bg-gray-100 text-gray-700 dark:bg-gray-600 dark:text-gray-300'
+                    }`}>{pick.conviction}</span>
+                    {pick.binaryEventRisk && (
+                      <span className="px-2 py-0.5 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400 text-xs rounded">Binary Risk</span>
+                    )}
+                  </div>
                 </div>
-                <p className="text-sm text-gray-600 dark:text-gray-400">{cp.alternative}</p>
+                <p className="text-xs text-gray-500 mb-1">{pick.direction} · {pick.tier} · {pick.obviousnessRating} · Score: {pick.convictionScore?.toFixed(1)}</p>
+                <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">{pick.thesis}</p>
+                <p className="text-xs text-red-500 dark:text-red-400">Risk: {pick.keyRisk}</p>
+                {pick.legalRiskNote && <p className="text-xs text-orange-500 mt-1">Legal: {pick.legalRiskNote}</p>}
               </div>
             ))}
           </div>
         </div>
       )}
 
-      {data.legalCatalysts && data.legalCatalysts.length > 0 && (
-        <div>
+      {data.legalCatalysts && data.legalCatalysts.catalysts && data.legalCatalysts.catalysts.length > 0 && (
+        <div className="mb-6">
           <h3 className="text-lg font-semibold mb-3">Legal Catalysts</h3>
           <div className="space-y-3">
-            {(data.legalCatalysts || []).map((lc, i) => (
+            {data.legalCatalysts.catalysts.map((lc, i) => (
               <div key={i} className="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600">
                 <div className="flex items-center justify-between mb-2">
                   <span className="font-semibold">{lc.title}</span>
                   <div className="flex gap-2">
                     <span className={`px-2 py-0.5 text-xs rounded-full ${
-                      lc.impactLevel === 'HIGH' ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400' :
-                      'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400'
-                    }`}>{lc.impactLevel}</span>
+                      lc.potentialImpact === 'strongly_negative' || lc.potentialImpact === 'negative' ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400' :
+                      lc.potentialImpact === 'strongly_positive' || lc.potentialImpact === 'positive' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' :
+                      'bg-gray-100 text-gray-700 dark:bg-gray-600 dark:text-gray-300'
+                    }`}>{lc.potentialImpact}</span>
                     <span className={`px-2 py-0.5 text-xs rounded-full ${
-                      lc.direction === 'positive' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' :
-                      'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400'
-                    }`}>{lc.direction}</span>
+                      lc.impactMagnitude === 'high' ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400' :
+                      lc.impactMagnitude === 'medium' ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400' :
+                      'bg-gray-100 text-gray-700 dark:bg-gray-600 dark:text-gray-300'
+                    }`}>{lc.impactMagnitude}</span>
                   </div>
                 </div>
-                <p className="text-sm text-gray-500">Status: {lc.status} | Expected: {lc.expectedResolution}</p>
+                <p className="text-sm text-gray-500">Status: {lc.status} · Timing: {lc.catalystTiming}{lc.potentialExposure ? ` · Exposure: ${lc.potentialExposure}` : ''}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {data.legalCatalysts && data.legalCatalysts.upcomingCatalystCalendar && data.legalCatalysts.upcomingCatalystCalendar.length > 0 && (
+        <div>
+          <h3 className="text-lg font-semibold mb-3">Upcoming Catalyst Calendar</h3>
+          <div className="space-y-3">
+            {data.legalCatalysts.upcomingCatalystCalendar.map((cat, i) => (
+              <div key={i} className="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="font-mono font-medium">{cat.date}</span>
+                  <span className={`px-2 py-0.5 text-xs rounded-full ${
+                    cat.direction?.includes('positive') ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' :
+                    cat.direction?.includes('negative') ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400' :
+                    'bg-gray-100 text-gray-700 dark:bg-gray-600 dark:text-gray-300'
+                  }`}>{cat.direction}</span>
+                </div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">{cat.summary}</p>
+                <p className="text-xs text-gray-500">Type: {cat.type}</p>
               </div>
             ))}
           </div>

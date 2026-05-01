@@ -152,6 +152,8 @@ Non-obvious downstream signals are often found at Tier 2-3: the infrastructure, 
 
 ## Output
 
+**DO NOT write any files to disk.** Return the JSON object as your task output only. The orchestrator will pass it to downstream agents, and the insight-synthesizer (Phase 4) is the only agent that writes output files.
+
 Return a structured JSON object with the same schema as the upstream-mapper, using `"direction": "downstream"`:
 
 ```json

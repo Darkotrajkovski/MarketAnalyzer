@@ -174,6 +174,8 @@ Non-obvious Tier 2 and Tier 3 nodes are the most valuable outputs of this analys
 
 ## Output
 
+**DO NOT write any files to disk.** Return the JSON object as your task output only. The orchestrator will pass it to downstream agents, and the insight-synthesizer (Phase 4) is the only agent that writes output files.
+
 Return a structured JSON object. All tier arrays contain node objects. Parent-child relationships are tracked via `parentIds`.
 
 ```json

@@ -293,12 +293,14 @@ For investors who prefer sector-level exposure:
 
 Write a complete JSON file with the full structured data. The JSON is for programmatic use — do not summarize or truncate.
 
+**CRITICAL: The JSON MUST match the exact schema defined below. Every top-level key is required. Do not rename fields, do not add extra top-level keys, do not nest fields differently. This schema is the contract between the agent pipeline and the visualization layer.**
+
 ```json
 {
   "metadata": {
     "generatedAt": "{ISO 8601 timestamp}",
-    "subjectCompany": "Microsoft Corporation",
-    "subjectTicker": "MSFT",
+    "subjectCompany": "Full legal company name",
+    "subjectTicker": "TICKER or null",
     "tiersAnalyzed": 3,
     "directionsAnalyzed": ["upstream", "downstream"],
     "totalNodesUpstream": 12,
@@ -307,76 +309,134 @@ Write a complete JSON file with the full structured data. The JSON is for progra
     "highConvictionCount": 8,
     "mediumConvictionCount": 12,
     "lowConvictionCount": 8,
-    "legalRiskProfile": "MEDIUM",
+    "legalRiskProfile": "LOW|MEDIUM|HIGH",
     "openLegalCatalysts": 3,
     "biotechPipelineEvents": 0
   },
-  "companyProfile": { ... },
+  "companyProfile": {
+    "name": "string",
+    "ticker": "string|null",
+    "exchange": "string|null",
+    "publicStatus": "Public|Private",
+    "gicsSector": "string",
+    "gicsIndustry": "string",
+    "revenueSegments": [{ "name": "string", "sharePercent": number }],
+    "keyOperations": ["string"],
+    "strategicInitiatives": ["string"],
+    "knownMajorSuppliers": ["string"],
+    "knownMajorCustomers": ["string"],
+    "geographicFootprint": ["string"],
+    "headcount": "string",
+    "fiscalYearRevenue": "string"
+  },
   "upstreamGraph": {
-    "tiers": { "tier1": [...], "tier2": [...], "tier3": [...] },
-    "summary": { ... }
+    "tiers": {
+      "tier1": [{ "id": "string", "label": "string", "category": "string", "obviousnessRating": "obvious|moderate|non-obvious", "keyProviders": ["string"], "supplyConcentration": "string", "description": "string", "parentIds": ["string"] }],
+      "tier2": [{ "id": "string", "label": "string", "category": "string", "obviousnessRating": "obvious|moderate|non-obvious", "keyProviders": ["string"], "supplyConcentration": "string", "description": "string", "parentIds": ["string"] }],
+      "tier3": [{ "id": "string", "label": "string", "category": "string", "obviousnessRating": "obvious|moderate|non-obvious", "keyProviders": ["string"], "supplyConcentration": "string", "description": "string", "parentIds": ["string"] }]
+    },
+    "summary": { "totalNodesIdentified": number, "tier1Count": number, "tier2Count": number, "tier3Count": number, "nonObviousNodes": ["string"] }
   },
   "downstreamGraph": {
-    "tiers": { "tier1": [...], "tier2": [...], "tier3": [...] },
-    "summary": { ... }
+    "tiers": {
+      "tier1": [{ "id": "string", "label": "string", "category": "string", "obviousnessRating": "obvious|moderate|non-obvious", "representativeEntities": ["string"], "dependencyStrength": "critical|strong|moderate|weak", "description": "string", "parentIds": ["string"] }],
+      "tier2": [{ "id": "string", "label": "string", "category": "string", "obviousnessRating": "obvious|moderate|non-obvious", "representativeEntities": ["string"], "dependencyStrength": "critical|strong|moderate|weak", "description": "string", "parentIds": ["string"] }],
+      "tier3": [{ "id": "string", "label": "string", "category": "string", "obviousnessRating": "obvious|moderate|non-obvious", "representativeEntities": ["string"], "dependencyStrength": "critical|strong|moderate|weak", "description": "string", "parentIds": ["string"] }]
+    },
+    "summary": { "totalNodesIdentified": number, "tier1Count": number, "tier2Count": number, "tier3Count": number, "nonObviousNodes": ["string"] }
   },
   "legalCatalysts": {
-    "overallRiskProfile": { ... },
-    "catalysts": [ ... ],
+    "overallRiskProfile": { "level": "LOW|MEDIUM|HIGH", "summary": "string" },
+    "catalysts": [{ "id": "string", "type": "string", "title": "string", "status": "string", "potentialImpact": "strongly_positive|positive|neutral|negative|strongly_negative", "impactMagnitude": "high|medium|low", "catalystTiming": "imminent|near_term|medium_term|long_term|unknown", "potentialExposure": "string" }],
     "biotechPipeline": null,
-    "upcomingCatalystCalendar": [ ... ]
+    "upcomingCatalystCalendar": [{ "date": "string", "catalystId": "string", "type": "string", "summary": "string", "direction": "string" }]
   },
-  "stockMappings": [ ... ],
+  "stockMappings": [
+    {
+      "dependencyNodeId": "string",
+      "dependencyLabel": "string",
+      "tier": "tier1|tier2|tier3",
+      "direction": "upstream|downstream",
+      "category": "string",
+      "obviousnessRating": "obvious|moderate|non-obvious",
+      "tickers": [
+        {
+          "ticker": "string",
+          "name": "string",
+          "exchange": "string",
+          "country": "string",
+          "conviction": "HIGH|MEDIUM|LOW",
+          "convictionScore": number,
+          "benefitType": "direct|indirect|tangential",
+          "thesis": "string",
+          "isETF": boolean,
+          "isPublicProxy": boolean,
+          "binaryEventRisk": boolean,
+          "legalRiskNote": "string|null",
+          "legalCatalystNote": "string|null"
+        }
+      ]
+    }
+  ],
   "nonObviousSignals": [
     {
-      "rank": 1,
-      "signalName": "EUV Lithography Monopoly",
-      "chain": ["Microsoft (AI capex)", "NVIDIA GPUs (Tier 1 upstream)", "TSMC fabrication (Tier 2)", "ASML EUV machines (Tier 3)"],
-      "ticker": "ASML",
-      "exchange": "NASDAQ",
-      "conviction": "HIGH",
-      "oneLiner": "ASML is the only company that can make the machines TSMC needs to make the chips Microsoft's AI growth demands — a three-tier monopoly chokepoint."
+      "rank": number,
+      "signalName": "string",
+      "chain": ["string", "string", "..."],
+      "ticker": "string",
+      "exchange": "string",
+      "conviction": "HIGH|MEDIUM",
+      "oneLiner": "string"
     }
   ],
   "stackedSignals": [
     {
-      "ticker": "LIN",
-      "name": "Linde plc",
-      "exchange": "NYSE",
-      "nodeCount": 3,
-      "nodes": ["sf6-gas", "semiconductor-process-gases", "helium-cooling"],
-      "combinedThesis": "Linde appears in 3 separate upstream dependency nodes — SF6 for switchgear, semiconductor process gases for TSMC fabs, and helium for cooling and aerospace. This stacked exposure makes Linde a high-conviction industrial gas play on AI and aerospace growth."
+      "ticker": "string",
+      "name": "string",
+      "exchange": "string",
+      "nodeCount": number,
+      "nodes": ["string"],
+      "combinedThesis": "string"
     }
   ],
   "legalAdjustedPicks": [
     {
-      "ticker": "MRNA",
-      "originalConviction": "HIGH",
-      "adjustedConviction": "MEDIUM",
-      "adjustmentReason": "BioNTech patent trial (June 2025) — HIGH-magnitude negative risk event; $2-4B royalty exposure pending trial outcome"
+      "ticker": "string",
+      "originalConviction": "HIGH|MEDIUM|LOW",
+      "adjustedConviction": "HIGH|MEDIUM|LOW",
+      "adjustmentReason": "string"
     }
   ],
   "rankedPicks": [
     {
-      "rank": 1,
-      "ticker": "ASML",
-      "name": "ASML Holding N.V.",
-      "exchange": "NASDAQ",
-      "conviction": "HIGH",
-      "convictionScore": 10.0,
-      "binaryEventRisk": false,
-      "legalRiskNote": null,
-      "legalCatalystNote": null,
-      "dependencyNode": "euv-lithography",
-      "tier": "upstream-tier3",
-      "direction": "upstream",
-      "obviousnessRating": "non-obvious",
-      "thesis": "...",
-      "keyRisk": "..."
+      "rank": number,
+      "ticker": "string",
+      "name": "string",
+      "exchange": "string",
+      "conviction": "HIGH|MEDIUM|LOW",
+      "convictionScore": number,
+      "binaryEventRisk": boolean,
+      "legalRiskNote": "string|null",
+      "legalCatalystNote": "string|null",
+      "dependencyNode": "string",
+      "tier": "string",
+      "direction": "upstream|downstream",
+      "obviousnessRating": "obvious|moderate|non-obvious",
+      "thesis": "string",
+      "keyRisk": "string"
     }
   ]
 }
 ```
+
+**Schema rules:**
+- All 10 top-level keys are **REQUIRED**: `metadata`, `companyProfile`, `upstreamGraph`, `downstreamGraph`, `legalCatalysts`, `stockMappings`, `nonObviousSignals`, `stackedSignals`, `legalAdjustedPicks`, `rankedPicks`
+- `stockMappings[].tickers[]` uses the field `conviction` (NOT `convictionLevel`) — this is the standard field name
+- `nonObviousSignals` contains only securities where `obviousnessRating` is `non-obvious` AND `conviction` is HIGH or MEDIUM
+- `stackedSignals` contains securities appearing in 3+ dependency nodes
+- `legalAdjustedPicks` may be an empty array `[]` if no legal adjustments were needed
+- `rankedPicks` is a master-ranked list of ALL identified securities, sorted by conviction then obviousness
+- Use `null` for missing optional fields — do not omit keys
 
 ### Step 7: Write Files to Disk
 
